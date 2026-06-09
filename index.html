@@ -7,14 +7,16 @@
   <style>
     :root {
       color-scheme: light;
-      --ink: #172033;
-      --muted: #5b6577;
-      --line: #d9dfeb;
-      --paper: #ffffff;
-      --wash: #f4f7fb;
-      --accent: #246bfe;
-      --accent-dark: #1552d4;
-      --ok: #15803d;
+      --color-text: #172033;
+      --color-muted: #5b6577;
+      --color-border: #d9dfeb;
+      --color-surface: #ffffff;
+      --color-page: #f4f7fb;
+      --color-primary: #246bfe;
+      --color-primary-hover: #1552d4;
+      --color-success: #15803d;
+      --shadow-panel: 0 24px 70px rgba(23, 32, 51, 0.13);
+      --radius: 8px;
     }
 
     * {
@@ -24,24 +26,42 @@
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--ink);
-      background:
-        linear-gradient(135deg, rgba(36, 107, 254, 0.12), transparent 36%),
-        linear-gradient(315deg, rgba(21, 128, 61, 0.10), transparent 34%),
-        var(--wash);
       display: grid;
       place-items: center;
       padding: 24px;
+      color: var(--color-text);
+      background:
+        linear-gradient(135deg, rgba(36, 107, 254, 0.12), transparent 36%),
+        linear-gradient(315deg, rgba(21, 128, 61, 0.10), transparent 34%),
+        var(--color-page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     main {
       width: min(720px, 100%);
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      box-shadow: 0 24px 70px rgba(23, 32, 51, 0.13);
       padding: clamp(22px, 4vw, 40px);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      background: var(--color-surface);
+      box-shadow: var(--shadow-panel);
+    }
+
+    h1,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      margin-bottom: 12px;
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    p {
+      color: var(--color-muted);
+      font-size: 16px;
+      line-height: 1.6;
     }
 
     .topline {
@@ -50,39 +70,25 @@
       justify-content: space-between;
       gap: 16px;
       margin-bottom: 28px;
-      color: var(--muted);
+      color: var(--color-muted);
       font-size: 14px;
     }
 
     .progress {
       width: 180px;
       height: 8px;
+      flex: 0 1 180px;
+      overflow: hidden;
       border-radius: 999px;
       background: #e8edf6;
-      overflow: hidden;
-      flex: 0 1 180px;
     }
 
-    .progress span {
+    .progress__bar {
       display: block;
-      height: 100%;
       width: 0%;
-      background: var(--accent);
+      height: 100%;
+      background: var(--color-primary);
       transition: width 180ms ease;
-    }
-
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(28px, 5vw, 44px);
-      line-height: 1.05;
-      letter-spacing: 0;
-    }
-
-    p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.6;
-      font-size: 16px;
     }
 
     .answers {
@@ -94,29 +100,29 @@
     .answer {
       width: 100%;
       min-height: 58px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #fff;
-      color: var(--ink);
-      text-align: left;
       padding: 15px 16px;
-      font: inherit;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      background: var(--color-surface);
+      color: var(--color-text);
       cursor: pointer;
-      transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+      font: inherit;
+      text-align: left;
+      transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
     }
 
     .answer:hover,
     .answer:focus-visible {
-      border-color: var(--accent);
+      border-color: var(--color-primary);
       background: #f8fbff;
       outline: none;
       transform: translateY(-1px);
     }
 
     .answer[aria-pressed="true"] {
-      border-color: var(--accent);
+      border-color: var(--color-primary);
       background: #eef4ff;
-      box-shadow: inset 0 0 0 1px var(--accent);
+      box-shadow: inset 0 0 0 1px var(--color-primary);
     }
 
     .actions {
@@ -128,46 +134,46 @@
     }
 
     .button {
-      border: 0;
-      border-radius: 8px;
-      background: var(--accent);
-      color: #fff;
-      font: 700 15px/1 Inter, ui-sans-serif, system-ui, sans-serif;
-      padding: 15px 20px;
-      cursor: pointer;
-      text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       min-width: 150px;
-      transition: background 160ms ease, transform 160ms ease;
+      padding: 15px 20px;
+      border: 0;
+      border-radius: var(--radius);
+      background: var(--color-primary);
+      color: #fff;
+      cursor: pointer;
+      font: 700 15px/1 Inter, ui-sans-serif, system-ui, sans-serif;
+      text-decoration: none;
+      transition: background 160ms ease, color 160ms ease, transform 160ms ease;
     }
 
     .button:hover,
     .button:focus-visible {
-      background: var(--accent-dark);
+      background: var(--color-primary-hover);
       outline: none;
       transform: translateY(-1px);
     }
 
     .button:disabled {
-      cursor: not-allowed;
       background: #9eabc0;
+      cursor: not-allowed;
       transform: none;
     }
 
-    .secondary {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid transparent;
+    .button--secondary {
       min-width: auto;
       padding-inline: 0;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--color-muted);
     }
 
-    .secondary:hover,
-    .secondary:focus-visible {
+    .button--secondary:hover,
+    .button--secondary:focus-visible {
       background: transparent;
-      color: var(--ink);
+      color: var(--color-text);
       transform: none;
     }
 
@@ -180,12 +186,12 @@
       display: inline-flex;
       width: fit-content;
       align-items: center;
+      padding: 8px 12px;
       border: 1px solid rgba(21, 128, 61, 0.28);
       border-radius: 999px;
       background: rgba(21, 128, 61, 0.08);
-      color: var(--ok);
+      color: var(--color-success);
       font-weight: 700;
-      padding: 8px 12px;
     }
 
     @media (max-width: 520px) {
@@ -212,134 +218,208 @@
 </head>
 <body>
   <main aria-live="polite">
-    <div class="topline">
+    <header class="topline">
       <span id="step-label">Питання 1 з 3</span>
-      <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
-    </div>
+      <div class="progress" aria-hidden="true">
+        <span class="progress__bar" id="progress-bar"></span>
+      </div>
+    </header>
 
-    <section id="quiz">
+    <section id="quiz" aria-labelledby="question-title">
       <h1 id="question-title">Завантаження питання...</h1>
       <p id="question-copy"></p>
       <div class="answers" id="answers"></div>
-      <div class="actions">
-        <button class="button secondary" id="back-button" type="button">Назад</button>
+      <nav class="actions" aria-label="Навігація квізу">
+        <button class="button button--secondary" id="back-button" type="button">Назад</button>
         <button class="button" id="next-button" type="button" disabled>Далі</button>
-      </div>
+      </nav>
     </section>
   </main>
 
   <script>
-    const checkoutUrl = "https://buy.stripe.com/test_14A14p2r0gZ66XQ358a3u00";
-    const questions = [
-      {
-        title: "Що найкраще описує Stripe Checkout?",
-        copy: "Оберіть варіант, який відповідає типовому Stripe-hosted checkout сценарію.",
-        answers: [
-          "Готова сторінка оплати, яку хостить Stripe",
-          "CMS для ведення блогу",
-          "Інструмент для email-розсилок"
-        ],
-        correct: 0
-      },
-      {
-        title: "Де безпечніше створювати Checkout Session?",
-        copy: "Це питання про базову інтеграційну архітектуру.",
-        answers: [
-          "На бекенді з секретним ключем Stripe",
-          "Тільки в CSS",
-          "У відкритому frontend-коді з секретним ключем"
-        ],
-        correct: 0
-      },
-      {
-        title: "Що має статись після квізу?",
-        copy: "Фінальний крок цього тестового завдання.",
-        answers: [
-          "Користувач переходить на Stripe Checkout",
-          "Сторінка видаляє всі відповіді",
-          "Браузер закривається автоматично"
-        ],
-        correct: 0
-      }
-    ];
+    const QUIZ_CONFIG = Object.freeze({
+      checkoutUrl: "https://buy.stripe.com/test_14A14p2r0gZ66XQ358a3u00",
+      redirectDelayMs: 1200,
+      questions: [
+        {
+          title: "Що найкраще описує Stripe Checkout?",
+          copy: "Оберіть варіант, який відповідає типовому Stripe-hosted checkout сценарію.",
+          answers: [
+            "Готова сторінка оплати, яку хостить Stripe",
+            "CMS для ведення блогу",
+            "Інструмент для email-розсилок"
+          ],
+          correctAnswerIndex: 0
+        },
+        {
+          title: "Де безпечніше створювати Checkout Session?",
+          copy: "Це питання про базову інтеграційну архітектуру.",
+          answers: [
+            "На бекенді з секретним ключем Stripe",
+            "Тільки в CSS",
+            "У відкритому frontend-коді з секретним ключем"
+          ],
+          correctAnswerIndex: 0
+        },
+        {
+          title: "Що має статись після квізу?",
+          copy: "Фінальний крок цього тестового завдання.",
+          answers: [
+            "Користувач переходить на Stripe Checkout",
+            "Сторінка видаляє всі відповіді",
+            "Браузер закривається автоматично"
+          ],
+          correctAnswerIndex: 0
+        }
+      ]
+    });
 
-    const state = {
-      current: 0,
-      selected: Array(questions.length).fill(null)
+    const elements = {
+      stepLabel: document.querySelector("#step-label"),
+      progressBar: document.querySelector("#progress-bar"),
+      questionTitle: document.querySelector("#question-title"),
+      questionCopy: document.querySelector("#question-copy"),
+      answers: document.querySelector("#answers"),
+      backButton: document.querySelector("#back-button"),
+      nextButton: document.querySelector("#next-button"),
+      quiz: document.querySelector("#quiz")
     };
 
-    const stepLabel = document.querySelector("#step-label");
-    const progressBar = document.querySelector("#progress-bar");
-    const title = document.querySelector("#question-title");
-    const copy = document.querySelector("#question-copy");
-    const answers = document.querySelector("#answers");
-    const backButton = document.querySelector("#back-button");
-    const nextButton = document.querySelector("#next-button");
-    const quiz = document.querySelector("#quiz");
+    const quizState = {
+      currentQuestionIndex: 0,
+      selectedAnswerIndexes: Array(QUIZ_CONFIG.questions.length).fill(null),
+      isRedirecting: false
+    };
 
-    function renderQuestion() {
-      const question = questions[state.current];
-      const answered = state.selected[state.current] !== null;
+    function getCurrentQuestion() {
+      return QUIZ_CONFIG.questions[quizState.currentQuestionIndex];
+    }
 
-      stepLabel.textContent = `Питання ${state.current + 1} з ${questions.length}`;
-      progressBar.style.width = `${(state.current / questions.length) * 100}%`;
-      title.textContent = question.title;
-      copy.textContent = question.copy;
-      answers.innerHTML = "";
+    function getSelectedAnswerIndex() {
+      return quizState.selectedAnswerIndexes[quizState.currentQuestionIndex];
+    }
 
-      question.answers.forEach((answer, index) => {
-        const button = document.createElement("button");
-        button.className = "answer";
-        button.type = "button";
-        button.textContent = answer;
-        button.setAttribute("aria-pressed", String(state.selected[state.current] === index));
-        button.addEventListener("click", () => {
-          state.selected[state.current] = index;
-          renderQuestion();
-        });
-        answers.append(button);
+    function isLastQuestion() {
+      return quizState.currentQuestionIndex === QUIZ_CONFIG.questions.length - 1;
+    }
+
+    function calculateScore() {
+      return quizState.selectedAnswerIndexes.reduce((score, selectedAnswerIndex, questionIndex) => {
+        const question = QUIZ_CONFIG.questions[questionIndex];
+        return selectedAnswerIndex === question.correctAnswerIndex ? score + 1 : score;
+      }, 0);
+    }
+
+    function setProgress(percent) {
+      elements.progressBar.style.width = `${percent}%`;
+    }
+
+    function clearNode(node) {
+      while (node.firstChild) {
+        node.removeChild(node.firstChild);
+      }
+    }
+
+    function createAnswerButton(answerText, answerIndex) {
+      const button = document.createElement("button");
+
+      button.className = "answer";
+      button.type = "button";
+      button.textContent = answerText;
+      button.setAttribute("aria-pressed", String(getSelectedAnswerIndex() === answerIndex));
+      button.addEventListener("click", () => {
+        quizState.selectedAnswerIndexes[quizState.currentQuestionIndex] = answerIndex;
+        renderQuestion();
       });
 
-      backButton.hidden = state.current === 0;
-      nextButton.disabled = !answered;
-      nextButton.textContent = state.current === questions.length - 1 ? "Завершити" : "Далі";
+      return button;
+    }
+
+    function renderAnswers(question) {
+      clearNode(elements.answers);
+
+      question.answers.forEach((answerText, answerIndex) => {
+        elements.answers.append(createAnswerButton(answerText, answerIndex));
+      });
+    }
+
+    function renderQuestion() {
+      const question = getCurrentQuestion();
+      const questionNumber = quizState.currentQuestionIndex + 1;
+      const hasAnswer = getSelectedAnswerIndex() !== null;
+      const progress = (quizState.currentQuestionIndex / QUIZ_CONFIG.questions.length) * 100;
+
+      elements.stepLabel.textContent = `Питання ${questionNumber} з ${QUIZ_CONFIG.questions.length}`;
+      elements.questionTitle.textContent = question.title;
+      elements.questionCopy.textContent = question.copy;
+      elements.backButton.hidden = quizState.currentQuestionIndex === 0;
+      elements.nextButton.disabled = !hasAnswer;
+      elements.nextButton.textContent = isLastQuestion() ? "Завершити" : "Далі";
+
+      setProgress(progress);
+      renderAnswers(question);
+    }
+
+    function createResultView(score) {
+      const fragment = document.createDocumentFragment();
+      const scoreBadge = document.createElement("span");
+      const title = document.createElement("h1");
+      const copy = document.createElement("p");
+      const checkoutLink = document.createElement("a");
+
+      scoreBadge.className = "score";
+      scoreBadge.textContent = `Ваш результат: ${score} / ${QUIZ_CONFIG.questions.length}`;
+
+      title.textContent = "Готово, можна переходити до оплати";
+      copy.textContent = "Натисніть кнопку нижче, щоб відкрити Stripe Checkout у тестовому режимі.";
+
+      checkoutLink.className = "button";
+      checkoutLink.href = QUIZ_CONFIG.checkoutUrl;
+      checkoutLink.rel = "noopener";
+      checkoutLink.textContent = "Перейти до Stripe Checkout";
+
+      fragment.append(scoreBadge, title, copy, checkoutLink);
+      return fragment;
+    }
+
+    function redirectToCheckout() {
+      if (quizState.isRedirecting) return;
+
+      quizState.isRedirecting = true;
+      window.setTimeout(() => {
+        window.location.assign(QUIZ_CONFIG.checkoutUrl);
+      }, QUIZ_CONFIG.redirectDelayMs);
     }
 
     function renderResult() {
-      const score = state.selected.reduce((total, answer, index) => {
-        return total + (answer === questions[index].correct ? 1 : 0);
-      }, 0);
+      elements.stepLabel.textContent = "Квіз завершено";
+      elements.quiz.className = "result";
 
-      stepLabel.textContent = "Квіз завершено";
-      progressBar.style.width = "100%";
-      quiz.className = "result";
-      quiz.innerHTML = `
-        <span class="score">Ваш результат: ${score} / ${questions.length}</span>
-        <h1>Готово, можна переходити до оплати</h1>
-        <p>Натисніть кнопку нижче, щоб відкрити Stripe Checkout у тестовому режимі.</p>
-        <a class="button" href="${checkoutUrl}">Перейти до Stripe Checkout</a>
-      `;
-
-      window.setTimeout(() => {
-        window.location.href = checkoutUrl;
-      }, 1200);
+      setProgress(100);
+      clearNode(elements.quiz);
+      elements.quiz.append(createResultView(calculateScore()));
+      redirectToCheckout();
     }
 
-    backButton.addEventListener("click", () => {
-      state.current = Math.max(0, state.current - 1);
+    function goBack() {
+      quizState.currentQuestionIndex = Math.max(0, quizState.currentQuestionIndex - 1);
       renderQuestion();
-    });
+    }
 
-    nextButton.addEventListener("click", () => {
-      if (state.selected[state.current] === null) return;
-      if (state.current === questions.length - 1) {
+    function goNext() {
+      if (getSelectedAnswerIndex() === null) return;
+
+      if (isLastQuestion()) {
         renderResult();
         return;
       }
 
-      state.current += 1;
+      quizState.currentQuestionIndex += 1;
       renderQuestion();
-    });
+    }
+
+    elements.backButton.addEventListener("click", goBack);
+    elements.nextButton.addEventListener("click", goNext);
 
     renderQuestion();
   </script>
